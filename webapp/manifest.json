@@ -28,9 +28,71 @@
         "type": "OData",
         "settings": {
           "annotations": [
-            "ZC_CE_ORDERSONHOLD_ALL_CDS_VAN"
+            "ZC_CE_ORDERSONHOLD_ALL_CDS_VAN",
+            "annotationZC_CE_ORDERSONHOLD_ALL"
           ],
           "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "annotationZC_CE_ORDERSONHOLD_ALL": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotationZC_CE_ORDERSONHOLD_ALL.xml",
+        "settings": {
+          "localUri": "annotations/annotationZC_CE_ORDERSONHOLD_ALL.xml"
+        }
+      },
+      "ZUI_CE_APPR_MATRIX_SB_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_CE_APPR_MATRIX_SB_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZUI_CE_APPR_MATRIX_SB/ZUI_CE_APPR_MATRIX_SB_VAN.xml"
+        }
+      },
+      "ZUI_CE_APPR_MATRIX_SB": {
+        "uri": "/sap/opu/odata/sap/ZUI_CE_APPR_MATRIX_SB/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZUI_CE_APPR_MATRIX_SB_VAN"
+          ],
+          "localUri": "localService/ZUI_CE_APPR_MATRIX_SB/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "API_SLS_DOC_WITH_CREDIT_ANNO_MDL": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='API_SLS_DOC_WITH_CREDIT_ANNO_MDL',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/API_SLS_DOC_WITH_CREDIT_BLOCK/API_SLS_DOC_WITH_CREDIT_ANNO_MDL.xml"
+        }
+      },
+      "API_SLS_DOC_WITH_CREDIT_BLOCK": {
+        "uri": "/sap/opu/odata/sap/API_SLS_DOC_WITH_CREDIT_BLOCK/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "API_SLS_DOC_WITH_CREDIT_ANNO_MDL"
+          ],
+          "localUri": "localService/API_SLS_DOC_WITH_CREDIT_BLOCK/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ZC_CE_ORDER_KPI_QUERY_CDS_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZC_CE_ORDER_KPI_QUERY_CDS_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/ZC_CE_ORDER_KPI_QUERY_CDS/ZC_CE_ORDER_KPI_QUERY_CDS_VAN.xml"
+        }
+      },
+      "ZC_CE_ORDER_KPI_QUERY_CDS": {
+        "uri": "/sap/opu/odata/sap/ZC_CE_ORDER_KPI_QUERY_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZC_CE_ORDER_KPI_QUERY_CDS_VAN"
+          ],
+          "localUri": "localService/ZC_CE_ORDER_KPI_QUERY_CDS/metadata.xml",
           "odataVersion": "2.0"
         }
       }
@@ -53,12 +115,16 @@
     }
   },
   "sap.ui5": {
-    "flexEnabled": true,
+    "flexEnabled": false,
     "dependencies": {
       "minUI5Version": "1.120.39",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.tnt": {},
+        "sap.viz": {},
+        "sap.ui.layout": {}
       }
     },
     "contentDensities": {
@@ -75,7 +141,32 @@
       "": {
         "dataSource": "mainService",
         "preload": true,
-        "settings": {}
+        "settings": {
+          "useBatch": false
+        }
+      },
+      "ZUI_CE_APPR_MATRIX_SB": {
+        "dataSource": "ZUI_CE_APPR_MATRIX_SB",
+        "preload": true,
+        "settings": {
+          "useBatch": false
+        }
+      },
+      "API_SLS_DOC_WITH_CREDIT_BLOCK": {
+        "dataSource": "API_SLS_DOC_WITH_CREDIT_BLOCK",
+        "preload": true,
+        "settings": {
+          "useBatch": false
+        }
+      },
+      "ZC_CE_ORDER_KPI_QUERY_CDS": {
+        "dataSource": "ZC_CE_ORDER_KPI_QUERY_CDS",
+        "preload": true,
+        "settings": {
+          "useBatch": false,
+          "defaultBindingMode": "OneWay",
+          "defaultCountMode": "None"
+        }
       }
     },
     "resources": {

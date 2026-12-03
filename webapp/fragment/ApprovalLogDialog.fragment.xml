@@ -1,0 +1,70 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="idApprovalLogDialog"
+        title="Approval Log"
+        verticalScrolling="true"
+    >
+        <content>
+            <Table
+                id="idApprovalLogTable"
+                items="{logModel>/logs}"
+                noDataText="No log entries found."
+            >
+                <columns>
+                    <Column>
+                        <Text text="Level" />
+                    </Column>
+                    <Column>
+                        <Text text="Action" />
+                    </Column>
+                    <Column>
+                        <Text text="User" />
+                    </Column>
+                    <Column width="15rem">
+                        <Text text="Action Time" />
+                    </Column>
+                    <Column>
+                        <Text text="Status" />
+                    </Column>
+                    <Column>
+                        <Text text="Comments" />
+                    </Column>
+                    <Column>
+                        <Text text="Pending Users" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{logModel>ApprovalLevel}" />
+                            <Text
+                                text="{logModel>ActionPerformed}"
+                                
+                            />
+                            <Text text="{logModel>ActionBy}" />
+                            <Text
+                                text="{ path: 'logModel>ActionWhen', type: 'sap.ui.model.type.DateTime'}"
+                            />
+                            <ObjectStatus
+                                text="{logModel>Status}"
+                                state="{path: 'logModel>Status', formatter: '.formatter.statusState'}"
+                                inverted="true"
+                            />
+                            <Text text="{logModel>UserComment}"></Text>
+                            <Text text="{logModel>PendingUsers}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+        <beginButton>
+            <Button
+                text="Close"
+                press="onCloseApprovalLog"
+            />
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>

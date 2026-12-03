@@ -1,7 +1,83 @@
-<mvc:View controllerName="creditedgeadmin.controller.App"
-    displayBlock="true"
+<mvc:View
+    controllerName="creditedgeadmin.controller.App"
+    xmlns:html="http://www.w3.org/1999/xhtml"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <App id="app">
-    </App>
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:tnt="sap.tnt"
+    xmlns:cr="sap.ui.core"
+    height="100%"
+>
+    <VBox
+        id="toastContainer"
+        class="toastscontainer hideToast"
+    >
+        <Text
+            id="toastText"
+            text="Logged In Successfully"
+            class='sapUiSmallMargin'
+        />
+    </VBox>
+
+    <tnt:ToolPage
+        id="toolPage"
+        class='onZoom'
+    >
+        <tnt:header>
+            <!-- <tnt:ToolHeader class="ccc">
+                <Image
+                    width="100px"
+                    height="40px"
+                    src="/sap/public/bc/ui2/zce/alkem.png"
+                />
+
+                <ToolbarSpacer />
+
+                <tnt:ToolHeaderUtilitySeparator />
+                <ToolbarSpacer>
+                    <layoutData>
+                        <OverflowToolbarLayoutData
+                            priority="NeverOverflow"
+                            minWidth="20px"
+                        />
+                    </layoutData>
+                </ToolbarSpacer>
+
+                <Button
+                    icon="sap-icon://dark-mode"
+                    tooltip="Toggle Theme"
+                    press="onSetTheme"
+                />
+                <Button
+                    id="notificationBtn"
+                    icon="sap-icon://bell"
+                    tooltip="Notifications"
+                    press="onNotification"
+                />
+
+                <Avatar
+                    id="myAvatar"
+                    src=""
+                    displaySize="XS"
+                    press="onProfilePress"
+                    tooltip="Profile"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Avatar>
+            </tnt:ToolHeader> -->
+        </tnt:header>
+
+        <tnt:mainContents>
+            <App id="app" />
+            <!-- <Avatar
+                src="sap-icon://ai"
+                id="airbotToggleBtn"
+                tooltip="Ask AIRBOT"
+                press="onAirbotTogglePress"
+                class="airbotFab"
+            /> -->
+        </tnt:mainContents>
+    </tnt:ToolPage>
 </mvc:View>

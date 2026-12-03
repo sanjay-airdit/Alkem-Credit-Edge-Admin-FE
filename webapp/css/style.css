@@ -1,1 +1,308 @@
 /* Enter your custom styles here */
+.airbotFab {
+    position: fixed !important;
+    bottom: 30px;
+    right: 28px;
+    z-index: 1000;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ===================== AIRBOT ===================== */
+
+.airbotPopover .sapMPopoverCont {
+    display: flex;
+    flex-direction: column;
+}
+
+.airbotMessageList {
+    flex: 1;
+    overflow-y: auto;
+    background: transparent;
+}
+
+.airbotMessageList .sapMListItem {
+    border: none;
+    background: transparent;
+    padding: 0.25rem 0;
+}
+
+/* Bot message bubble */
+/* Bot message bubble */
+.airbotMsgBot {
+    align-self: flex-start;
+    max-width: 85%;
+    background-color: var(--sapList_Background, #f5f6f7);
+    border: 1px solid var(--sapList_BorderColor, #e5e5e5);
+    border-radius: 0.75rem 0.75rem 0.75rem 0.125rem;
+    box-shadow: none;
+    margin: 0.25rem 0;
+}
+
+/* User message bubble */
+.airbotMsgUser {
+    align-self: flex-end;
+    max-width: 85%;
+    background-color: var(--sapButton_Emphasized_Background, #0854a0);
+    border: none;
+    border-radius: 0.75rem 0.75rem 0.125rem 0.75rem;
+    box-shadow: none;
+    margin: 0.25rem 0;
+}
+
+/* Card's inner content wrapper - this is where the real padding/text lives */
+.airbotMsgBot .sapFCardContent,
+.airbotMsgUser .sapFCardContent {
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+}
+
+/* Card adds a header slot even when unused in some versions - hide defensively */
+.airbotMsgBot .sapFCardHeader,
+.airbotMsgUser .sapFCardHeader {
+    display: none;
+}
+
+.airbotMsgUser .sapMText {
+    color: var(--sapButton_Emphasized_TextColor, #ffffff);
+}
+
+.airbotMsgBot .sapMText {
+    color: var(--sapList_TextColor, #1d2d3e);
+}
+
+/* Bot avatar — matches header logo style */
+.airbotAvatarBot {
+    flex-shrink: 0;
+}
+
+.airbotAvatarBot .sapMAvatarIcon {
+    color: #ffffff;
+}
+
+/* User avatar */
+.airbotAvatarUser {
+    flex-shrink: 0;
+}
+
+.airbotAvatarUser .sapMAvatarText {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Keep avatars aligned with bottom of bubble, prevent squish */
+.airbotMessageList .sapMHBox>.sapMAvatar {
+    flex-shrink: 0;
+}
+
+
+/* ---- KPI row: all cards on ONE row, sized to the available width ---- */
+.kpiRow {
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+    align-items: stretch;
+}
+
+.kpiCard {
+    /* equal share of the row; min-width:0 lets cards shrink below their content */
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 90px;
+    /* theme-aware surface + border instead of fixed white/grey */
+    border-radius: var(--sapElement_BorderCornerRadius, 6px);
+    border-top: 4px solid var(--sapContent_ForegroundBorderColor, #cccccc);
+    box-shadow: 0 1px 3px;
+    padding: 0.625rem 0.75rem;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Avg Delay Score holds three ranges, so it gets a larger share */
+.kpiCard--purple {
+    flex-grow: 1.6;
+}
+
+.kpiTitle {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    min-width: 0;
+    /* long titles wrap instead of pushing the icon out */
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-right: 0.25rem;
+}
+
+.kpiValue {
+    /* scales with the viewport: ~1.4rem on small screens, 2rem on wide ones */
+    font-size: clamp(1.4rem, 1.7vw, 2rem);
+    font-weight: 700;
+    margin-top: 0.375rem;
+}
+
+.kpiIcon {
+    font-size: 1.1rem;
+    padding: 0.3rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Narrow screens (tablet / small laptop windows): a single row would be too cramped,
+   so fall back to wrapping with a sensible minimum card width */
+@media (max-width: 1100px) {
+    .kpiRow {
+        flex-wrap: wrap !important;
+    }
+
+    .kpiCard {
+        flex: 1 1 150px;
+    }
+
+    .kpiCard--purple {
+        flex-grow: 1;
+        flex-basis: 220px;
+    }
+}
+
+/* Blue - Total Orders (Information) */
+.kpiCard--blue {
+    border-top-color: var(--sapInformativeColor, #2b6cb0);
+}
+
+.kpiValue--blue {
+    color: var(--sapInformativeColor, #2b6cb0);
+}
+
+.kpiIcon--blue {
+    color: var(--sapInformativeColor, #2b6cb0);
+    background: var(--sapInformativeBackground, #e8f0fb);
+}
+
+/* Orange - In Hold (Critical) */
+.kpiCard--orange {
+    border-top-color: var(--sapCriticalColor, #dd8500);
+}
+
+.kpiValue--orange {
+    color: var(--sapCriticalColor, #dd8500);
+}
+
+.kpiIcon--orange {
+    color: var(--sapCriticalColor, #dd8500);
+    background: var(--sapCriticalBackground, #fdf1e0);
+}
+
+/* Green - Approved (Positive/Success) */
+.kpiCard--green {
+    border-top-color: var(--sapPositiveColor, #2f8f4e);
+}
+
+.kpiValue--green {
+    color: var(--sapPositiveColor, #2f8f4e);
+}
+
+.kpiIcon--green {
+    color: var(--sapPositiveColor, #2f8f4e);
+    background: var(--sapPositiveBackground, #e6f5ea);
+}
+
+/* Red - Rejected Orders (Negative/Error) */
+.kpiCard--red {
+    border-top-color: var(--sapNegativeColor, #a12b2b);
+}
+
+.kpiValue--red {
+    color: var(--sapNegativeColor, #a12b2b);
+}
+
+.kpiIcon--red {
+    color: var(--sapNegativeColor, #a12b2b);
+    background: var(--sapNegativeBackground, #fbe8e8);
+}
+
+/* Teal - Recommended to Reject (fixed colours so it never looks like the red card) */
+.kpiCard--teal {
+    border-top-color: #0f766e;
+}
+
+.kpiValue--teal {
+    color: #0f766e;
+}
+
+.kpiIcon--teal {
+    color: #0f766e;
+    background: #e0f2f1;
+}
+
+/* Indigo - Auto Released (fixed colours, distinct from blue / purple cards) */
+.kpiCard--indigo {
+    border-top-color: #4338ca;
+}
+
+.kpiValue--indigo {
+    color: #4338ca;
+}
+
+.kpiIcon--indigo {
+    color: #4338ca;
+    background: #e0e7ff;
+}
+
+/* Purple - Avg Delay Score (Brand/Accent) */
+.kpiCard--purple {
+    border-top-color: var(--sapAccentColor6, #5b2d8e);
+}
+
+.kpiValue--purple {
+    color: var(--sapAccentColor6, #5b2d8e);
+}
+
+.kpiIcon--purple {
+    color: var(--sapAccentColor6, #5b2d8e);
+    background: var(--sapContent_Selected_Background, #efe6f7);
+}
+
+/* Gold - Avg SOP Score (Accent) */
+.kpiCardgold {
+    border-top-color: var(--sapAccentColor3, #9c7a1e);
+}
+
+.kpiValuegold {
+    color: var(--sapAccentColor3, #9c7a1e);
+}
+
+.kpiIcongold {
+    color: var(--sapAccentColor3, #9c7a1e);
+    background: var(--sapContent_ImagePlaceholderBackground, #f7f0dd);
+}
+
+.kpiRangeText {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+}
+
+/* Avg Delay Score: three columns (range on top, count below) with a divider between them */
+.delayRangeBox>.sapMFlexItem+.sapMFlexItem {
+    margin-left: 0.5rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--sapContent_ForegroundBorderColor, #cccccc);
+}
+
+
+.sapMMsgStripMessage {
+    max-height: 30rem !important;
+    overflow: auto;
+}
+
+.sapUiSizeCompact .sapMTB {
+    height: 3rem !important;
+}
+
+.sapMITBContent {
+    border-bottom: none !important;
+}
+
+.sapFDynamicPage-Std-Desktop-XL .sapUiResponsiveContentPadding .sapMITBContent {
+    padding: 1rem 1rem !important;
+}

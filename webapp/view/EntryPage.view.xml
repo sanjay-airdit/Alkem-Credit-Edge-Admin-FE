@@ -1,6 +1,104 @@
-<mvc:View controllerName="creditedgeadmin.controller.EntryPage"
+<mvc:View
+    controllerName="creditedgeadmin.controller.EntryPage"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
-    </Page>
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+    <f:DynamicPage
+        id="dynamicPage"
+        headerExpanded="true"
+        toggleHeaderOnTitleClick="false"
+        class="sapUiNoContentPadding"
+        showFooter="{= ${uiState>/activeTab} === 'dataView' &amp;&amp; ${uiState>/gridActive} }"
+    >
+        <!-- <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title
+                        text="Wellness Credit Edge"
+                        level="H2"
+                    />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title> -->
+
+        <f:content>
+            <IconTabBar
+                id="mainTabBar"
+                expanded="true"
+                selectedKey="dataView"
+                select="onTabSelect"
+                class="sapUiResponsiveContentPadding"
+            >
+                <items>
+                    <IconTabFilter
+                        key="analytics"
+                        text="Analytics"
+                    >
+                        <mvc:XMLView viewName="creditedgeadmin.view.Analytics" />
+                    </IconTabFilter>
+
+                    <IconTabFilter
+                        key="dataView"
+                        text="Data View"
+                    >
+                        <mvc:XMLView
+                            id="dataView"
+                            viewName="creditedgeadmin.view.DataView"
+                        />
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </f:content>
+
+        <f:footer>
+            <Toolbar id="idGridPaginationFooterToolbar">
+                <ToolbarSpacer />
+                <Button
+                    text="&lt;&lt;"
+                    tooltip="Back 10 pages"
+                    press="onFooterGridJumpBack"
+                    enabled="{= ${ordersModel>/currentPage} > 1 }"
+                />
+                <Button
+                    text="Previous"
+                    press="onFooterGridPrevPage"
+                    enabled="{= ${ordersModel>/currentPage} > 1 }"
+                />
+                <OverflowToolbar
+                    id="idFooterPageNumbersToolbar"
+                    width="auto"
+                    content="{path: 'ordersModel>/pageNumbers'}"
+                >
+                    <Button
+                        text="{ordersModel>text}"
+                        press="onFooterGridPageNumberPress"
+                        enabled="{ordersModel>enabled}"
+                        type="{= ${ordersModel>emphasized} ? 'Emphasized' : 'Transparent'}"
+                    >
+                        <customData>
+                            <core:CustomData
+                                key="page"
+                                value="{ordersModel>page}"
+                            />
+                        </customData>
+                    </Button>
+                </OverflowToolbar>
+                <Button
+                    text="Next"
+                    press="onFooterGridNextPage"
+                    enabled="{= ${ordersModel>/currentPage} &lt; ${ordersModel>/totalPages} }"
+                />
+                <Button
+                    text="&gt;&gt;"
+                    tooltip="Forward 10 pages"
+                    press="onFooterGridJumpForward"
+                    enabled="{= ${ordersModel>/currentPage} &lt; ${ordersModel>/totalPages} }"
+                />
+                <ToolbarSpacer />
+                <Text text="{ordersModel>/totalCount} records" />
+            </Toolbar>
+        </f:footer>
+    </f:DynamicPage>
 </mvc:View>

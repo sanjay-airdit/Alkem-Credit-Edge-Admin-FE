@@ -1,0 +1,1185 @@
+<mvc:View
+    controllerName="creditedgeadmin.controller.DataView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:customData="sap.ui.core.CustomData"
+>
+    <VBox>
+        <!-- ===== KPI ROW COMMENTED OUT =====
+             NOTE: double-hyphens are not allowed inside XML comments, so CSS modifiers
+             were written as "__" (e.g. kpiCard__blue). When restoring, change
+             "__" back to a double-hyphen and "[ ... ]" markers back to XML comments.
+        <HBox
+            class="kpiRow sapUiTinyMargin"
+            wrap="NoWrap"
+        >
+            [ Total Orders ]
+            <VBox class="kpiCard kpiCard__blue">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <Text
+                        text="Total Orders on Hold"
+                        class="kpiTitle"
+                    />
+                    <core:Icon
+                        src="sap-icon://sys-monitor"
+                        class="kpiIcon kpiIcon__blue"
+                    />
+                </HBox>
+                <Text
+                    text="{kpiModel>/TotalOrders}"
+                    class="kpiValue kpiValue__blue"
+                />
+            </VBox>
+
+            [ In Hold ]
+            <VBox class="kpiCard kpiCard__orange">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <Text
+                        text="In Hold"
+                        class="kpiTitle"
+                    />
+                    <core:Icon
+                        src="sap-icon://pending"
+                        class="kpiIcon kpiIcon__orange"
+                    />
+                </HBox>
+                <Text
+                    text="{kpiModel>/InHold}"
+                    class="kpiValue kpiValue__orange"
+                />
+            </VBox>
+
+            [ Approved ]
+            <VBox class="kpiCard kpiCard__green">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <Text
+                        text="Approved"
+                        class="kpiTitle"
+                    />
+                    <core:Icon
+                        src="sap-icon://message-success"
+                        class="kpiIcon kpiIcon__green"
+                    />
+                </HBox>
+                <Text
+                    text="{kpiModel>/ApprovedOrders}"
+                    class="kpiValue kpiValue__green"
+                />
+            </VBox>
+
+            [ Rejected Orders (NEW - red) ]
+            <VBox class="kpiCard kpiCard__red">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <Text
+                        text="Rejected"
+                        class="kpiTitle"
+                    />
+                    <core:Icon
+                        src="sap-icon://decline"
+                        class="kpiIcon kpiIcon__red"
+                    />
+                </HBox>
+                <Text
+                    text="{kpiModel>/RejectedOrders}"
+                    class="kpiValue kpiValue__red"
+                />
+            </VBox>
+
+            [ Recommended to Reject (colour changed from red to teal) ]
+            <VBox class="kpiCard kpiCard__teal">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <Text
+                        text="Recommended to Reject"
+                        class="kpiTitle"
+                    />
+                    <core:Icon
+                        src="sap-icon://alert"
+                        class="kpiIcon kpiIcon__teal"
+                    />
+                </HBox>
+                <Text
+                    text="{kpiModel>/HighRiskOrders}"
+                    class="kpiValue kpiValue__teal"
+                />
+            </VBox>
+
+            [ Auto Released (second last KPI) ]
+            <VBox class="kpiCard kpiCard__indigo">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <Text
+                        text="Auto Released"
+                        class="kpiTitle"
+                    />
+                    <core:Icon
+                        src="sap-icon://process"
+                        class="kpiIcon kpiIcon__indigo"
+                    />
+                </HBox>
+                <Text
+                    text="{kpiModel>/AutoReleaseCount}"
+                    class="kpiValue kpiValue__indigo"
+                />
+            </VBox>
+
+            [ Avg Delay Score (day-range breakdown) ]
+            <VBox class="kpiCard kpiCard__purple">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <Text
+                        text="Avg Delay Score"
+                        class="kpiTitle"
+                    />
+                    <core:Icon
+                        src="sap-icon://history"
+                        class="kpiIcon kpiIcon__purple"
+                    />
+                </HBox>
+                <HBox
+                    class="sapUiTinyMarginTop delayRangeBox"
+                    items="{kpiModel>/DelayRanges}"
+                >
+                    <VBox alignItems="Center">
+                        <Text
+                            text="{kpiModel>label}"
+                            class="kpiValue__purple kpiRangeText"
+                        />
+                        <Text
+                            text="({kpiModel>count})"
+                            class="kpiValue__purple kpiRangeText"
+                        />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            [ Avg SOP Score ]
+            [ <VBox class="kpiCard kpiCardgold">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                >
+                    <Text
+                        text="Avg SOP Score"
+                        class="kpiTitle"
+                    />
+                    <core:Icon
+                        src="sap-icon://action-settings"
+                        class="kpiIcongold"
+                    />
+                </HBox>
+                <Text
+                    text="{kpiModel>/avgSopScore}"
+                    class="kpiValuegold"
+                />
+            </VBox> ]
+        </HBox>
+        ===== END KPI ROW ===== -->
+
+        <!-- =========================================================== -->
+        <!-- FILTER PANEL - TOP-LEVEL sibling so it stays visible         -->
+        <!-- regardless of whether List or Grid view is active           -->
+        <!-- =========================================================== -->
+        <Panel
+            id="idFilterPanel"
+            class="sapUiTinyMarginTop"
+            expandable="false"
+            expanded="true"
+        >
+            <headerToolbar>
+                <OverflowToolbar style="Clear">
+                    <Title
+                        text="Filters"
+                        level="H3"
+                    />
+                    <ToolbarSpacer />
+                    <Button
+                        id="idFilterGoButton"
+                        text="Go"
+                        type="Emphasized"
+                        press="onFilterSearch"
+                    />
+                    <Button
+                        id="idFilterSettingsButton"
+                        icon="sap-icon://action-settings"
+                        tooltip="Adapt Filters"
+                        press="onOpenFilterSettings"
+                    />
+                    <Button
+                        id="idFilterClearButton"
+                        text="Clear"
+                        press="onFilterClear"
+                    />
+                    <SegmentedButton
+                        id="viewSwitchButton"
+                        selectedKey="list"
+                        selectionChange="onViewSwitchChange"
+                    >
+                        <items>
+                            <SegmentedButtonItem
+                                key="list"
+                                icon="sap-icon://list"
+                                tooltip="List View"
+                            />
+                            <SegmentedButtonItem
+                                key="grid"
+                                icon="sap-icon://grid"
+                                tooltip="Grid View"
+                            />
+                        </items>
+                    </SegmentedButton>
+                </OverflowToolbar>
+            </headerToolbar>
+
+            <FlexBox
+                class="sapUiTinyMargin"
+                wrap="Wrap"
+                alignItems="End"
+            >
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/fromDate}"
+                >
+                    <Label
+                        text="From Date"
+                        labelFor="idFromDate"
+                        required="true"
+                    />
+                    <DatePicker
+                        id="idFromDate"
+                        width="12rem"
+                        valueFormat="yyyy-MM-dd"
+                        dateValue="{filterModel>/fromDate}"
+                    />
+                </VBox>
+
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/toDate}"
+                >
+                    <Label
+                        text="To Date"
+                        labelFor="idToDate"
+                        required="true"
+                    />
+                    <DatePicker
+                        id="idToDate"
+                        width="12rem"
+                        valueFormat="yyyy-MM-dd"
+                        dateValue="{filterModel>/toDate}"
+                    />
+                </VBox>
+
+                <!-- COMPANY CODE  (I_CompanyCode) -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/companyCode}"
+                >
+                    <Label
+                        text="Company Code"
+                        labelFor="idCompanyCodeFilter"
+                    />
+                    <MultiInput
+                        id="idCompanyCodeFilter"
+                        width="14rem"
+                        placeholder="Company Code"
+                        showValueHelp="true"
+                        showSuggestion="true"
+                        filterSuggests="false"
+                        startSuggestion="0"
+                        valueHelpRequest="onCompanyCodeValueHelp"
+                        suggest="onCompanyCodeSuggest"
+                        suggestionRows="{
+                            path: '/I_CompanyCode',
+                            length: 10
+                        }"
+                    >
+                        <suggestionColumns>
+                            <Column>
+                                <Label text="Company Code" />
+                            </Column>
+                            <Column>
+                                <Label text="Company Name" />
+                            </Column>
+                        </suggestionColumns>
+                        <suggestionRows>
+                            <ColumnListItem>
+                                <cells>
+                                    <Label text="{CompanyCode}" />
+                                    <Label text="{CompanyCodeName}" />
+                                </cells>
+                            </ColumnListItem>
+                        </suggestionRows>
+                    </MultiInput>
+                </VBox>
+
+                <!-- ORDER NUMBER  (I_SalesDocument) -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/orderNumber}"
+                >
+                    <Label
+                        text="Order Number"
+                        labelFor="idOrderNumberFilter"
+                    />
+                    <MultiInput
+                        id="idOrderNumberFilter"
+                        width="14rem"
+                        placeholder="Order Number"
+                        showValueHelp="true"
+                        showSuggestion="true"
+                        filterSuggests="false"
+                        startSuggestion="1"
+                        valueHelpRequest="onOrderNumberValueHelp"
+                        suggest="onOrderNumberSuggest"
+                        suggestionRows="{
+                            path: '/I_SalesDocument',
+                            length: 10
+                        }"
+                    >
+                        <suggestionColumns>
+                            <Column>
+                                <Label text="Sales Document" />
+                            </Column>
+                            <Column>
+                                <Label text="Doc. Type" />
+                            </Column>
+                            <Column>
+                                <Label text="Sold-to Party" />
+                            </Column>
+                        </suggestionColumns>
+                        <suggestionRows>
+                            <ColumnListItem>
+                                <cells>
+                                    <Label text="{SalesDocument}" />
+                                    <Label text="{SalesDocumentType}" />
+                                    <Label text="{SoldToParty}" />
+                                </cells>
+                            </ColumnListItem>
+                        </suggestionRows>
+                    </MultiInput>
+                </VBox>
+
+                <!-- CUSTOMER  (I_Customer) -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/customer}"
+                >
+                    <Label
+                        text="Customer"
+                        labelFor="idCustomerFilter"
+                    />
+                    <MultiInput
+                        id="idCustomerFilter"
+                        width="14rem"
+                        placeholder="Customer"
+                        showValueHelp="true"
+                        showSuggestion="true"
+                        filterSuggests="false"
+                        startSuggestion="1"
+                        valueHelpRequest="onCustomerValueHelp"
+                        suggest="onCustomerSuggest"
+                        suggestionRows="{
+                            path: '/I_Customer',
+                            length: 10
+                        }"
+                    >
+                        <suggestionColumns>
+                            <Column>
+                                <Label text="Customer" />
+                            </Column>
+                            <Column>
+                                <Label text="Customer Name" />
+                            </Column>
+                        </suggestionColumns>
+                        <suggestionRows>
+                            <ColumnListItem>
+                                <cells>
+                                    <Label text="{Customer}" />
+                                    <Label text="{CustomerName}" />
+                                </cells>
+                            </ColumnListItem>
+                        </suggestionRows>
+                    </MultiInput>
+                </VBox>
+
+                <!-- PLANT  (I_Plant) : Plant + PlantName -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/plant}"
+                >
+                    <Label
+                        text="Plant"
+                        labelFor="idPlantFilter"
+                    />
+                    <MultiInput
+                        id="idPlantFilter"
+                        width="14rem"
+                        placeholder="Plant"
+                        showValueHelp="true"
+                        showSuggestion="true"
+                        filterSuggests="false"
+                        startSuggestion="1"
+                        valueHelpRequest="onPlantValueHelp"
+                        suggest="onPlantSuggest"
+                        suggestionRows="{
+                            path: '/I_Plant',
+                            length: 10
+                        }"
+                    >
+                        <suggestionColumns>
+                            <Column>
+                                <Label text="Plant" />
+                            </Column>
+                            <Column>
+                                <Label text="Plant Name" />
+                            </Column>
+                        </suggestionColumns>
+                        <suggestionRows>
+                            <ColumnListItem>
+                                <cells>
+                                    <Label text="{Plant}" />
+                                    <Label text="{PlantName}" />
+                                </cells>
+                            </ColumnListItem>
+                        </suggestionRows>
+                    </MultiInput>
+                </VBox>
+
+                <!-- DIVISION  (I_Division) -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/division}"
+                >
+                    <Label
+                        text="Division"
+                        labelFor="idDivisionFilter"
+                    />
+                    <MultiInput
+                        id="idDivisionFilter"
+                        width="14rem"
+                        placeholder="Division"
+                        showValueHelp="true"
+                        showSuggestion="true"
+                        filterSuggests="false"
+                        startSuggestion="0"
+                        valueHelpRequest="onDivisionValueHelp"
+                        suggest="onDivisionSuggest"
+                        suggestionRows="{
+                            path: '/I_Division',
+                            length: 10
+                        }"
+                    >
+                        <suggestionColumns>
+                            <Column>
+                                <Label text="Division" />
+                            </Column>
+                            <Column>
+                                <Label text="Description" />
+                            </Column>
+                        </suggestionColumns>
+                        <suggestionRows>
+                            <ColumnListItem>
+                                <cells>
+                                    <Label text="{Division}" />
+                                    <Label text="{Division_Text}" />
+                                </cells>
+                            </ColumnListItem>
+                        </suggestionRows>
+                    </MultiInput>
+                </VBox>
+
+                <!-- BUSINESS AREA  (I_BusinessArea) -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/businessArea}"
+                >
+                    <Label
+                        text="Business Area"
+                        labelFor="idBusinessAreaFilter"
+                    />
+                    <MultiInput
+                        id="idBusinessAreaFilter"
+                        width="14rem"
+                        placeholder="Business Area"
+                        showValueHelp="true"
+                        showSuggestion="true"
+                        filterSuggests="false"
+                        startSuggestion="0"
+                        valueHelpRequest="onBusinessAreaValueHelp"
+                        suggest="onBusinessAreaSuggest"
+                        suggestionRows="{
+                            path: '/I_BusinessArea',
+                            length: 10
+                        }"
+                    >
+                        <suggestionColumns>
+                            <Column>
+                                <Label text="Business Area" />
+                            </Column>
+                            <Column>
+                                <Label text="Description" />
+                            </Column>
+                        </suggestionColumns>
+                        <suggestionRows>
+                            <ColumnListItem>
+                                <cells>
+                                    <Label text="{BusinessArea}" />
+                                    <Label text="{BusinessArea_Text}" />
+                                </cells>
+                            </ColumnListItem>
+                        </suggestionRows>
+                    </MultiInput>
+                </VBox>
+
+                <!-- UTILIZATION %  (AIUtilizationPercentage) - range-only value help -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/utilization}"
+                >
+                    <Label
+                        text="Utilization %"
+                        labelFor="idUtilizationFilter"
+                    />
+                    <MultiInput
+                        id="idUtilizationFilter"
+                        width="14rem"
+                        placeholder="Utilization %"
+                        showValueHelp="true"
+                        showSuggestion="false"
+                        valueHelpRequest="onUtilizationValueHelp"
+                    />
+                </VBox>
+
+                <!-- OUTSTANDING AMOUNT  (OutstandingAmount) - range-only value help -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/outstanding}"
+                >
+                    <Label
+                        text="Outstanding Amount"
+                        labelFor="idOutstandingFilter"
+                    />
+                    <MultiInput
+                        id="idOutstandingFilter"
+                        width="14rem"
+                        placeholder="Outstanding Amount"
+                        showValueHelp="true"
+                        showSuggestion="false"
+                        valueHelpRequest="onOutstandingValueHelp"
+                    />
+                </VBox>
+
+                <!-- RECOMMENDATION (multi-select: Approve / Hold / Reject) -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/recommendation}"
+                >
+                    <Label
+                        text="Recommendation"
+                        labelFor="idRecommendationFilter"
+                    />
+                    <MultiComboBox
+                        id="idRecommendationFilter"
+                        width="12rem"
+                        placeholder="Recommendation"
+                        selectedKeys="{filterModel>/recommendation}"
+                    >
+                        <core:Item
+                            key="Approve"
+                            text="Approve"
+                        />
+                        <core:Item
+                            key="Hold"
+                            text="Hold"
+                        />
+                        <core:Item
+                            key="Reject"
+                            text="Reject"
+                        />
+                    </MultiComboBox>
+                </VBox>
+
+                <!-- APPROVAL TYPE (multi-select: AUTO / MANUAL) -->
+                <VBox
+                    class="sapUiTinyMarginEnd sapUiSmallMarginBottom"
+                    visible="{filterConfigModel>/visible/approvalType}"
+                >
+                    <Label
+                        text="Approval Type"
+                        labelFor="idApprovalTypeFilter"
+                    />
+                    <MultiComboBox
+                        id="idApprovalTypeFilter"
+                        width="12rem"
+                        placeholder="Approval Type"
+                        selectedKeys="{filterModel>/approvalType}"
+                    >
+                        <core:Item
+                            key="AUTO"
+                            text="AUTO"
+                        />
+                        <core:Item
+                            key="MANUAL"
+                            text="MANUAL"
+                        />
+                    </MultiComboBox>
+                </VBox>
+            </FlexBox>
+        </Panel>
+
+        <!-- =========================================================== -->
+        <!-- ICON TAB BAR - TOP-LEVEL sibling so it stays visible         -->
+        <!-- regardless of whether List or Grid view is active.          -->
+        <!-- =========================================================== -->
+        <IconTabBar
+            id="idStatusTabBar"
+            selectedKey="{filterModel>/statusTab}"
+            select="onStatusTabSelect"
+            applyContentPadding="false"
+            stretchContentHeight="true"
+            class="sapUiTinyMarginBottom"
+        >
+            <items>
+                <IconTabFilter
+                    key="HOLD"
+                    text="On Hold"
+                />
+                <IconTabFilter
+                    key="APPROVED"
+                    text="Approved"
+                />
+            </items>
+
+            <content>
+                <!-- =============== LIST VIEW =============== -->
+                <VBox
+                    id="listViewBox"
+                    visible="true"
+                >
+                    <smartTable:SmartTable
+                        id="idSmartTable"
+                        entitySet="ZC_CE_ORDERSONHOLD_ALLSet"
+                        tableType="Table"
+                        enableExport="true"
+                        beforeExport=".onBeforeExport"
+                        header="Order List"
+                        showRowCount="true"
+                        enableAutoBinding="true"
+                        enableAutoColumnWidth="true"
+                        useVariantManagement="true"
+                        useTablePersonalisation="true"
+                        persistencyKey="creditedgeadmin.DataView.idSmartTable"
+                        requestAtLeastFields="OverallStatus,ApprovalType"
+                        initialise="onSmartTableInitialise"
+                        beforeRebindTable="onBeforeRebindTable"
+                        height="100%"
+                        width="100%"
+                    >
+                        <smartTable:customToolbar>
+                            <Toolbar>
+                                <ToolbarSpacer />
+                                <!-- Re Predict: enabled only when at least one row is selected
+                                     and the current tab is "On Hold". -->
+                                <!-- <Button
+                                    icon="sap-icon://synchronize"
+                                    class="sapUiTinyMarginEnd"
+                                    type="Emphasized"
+                                    text="Re Predict"
+                                    enabled="{= ${selectionModel>/count} > 0 &amp;&amp; ${filterModel>/statusTab} === 'HOLD' }"
+                                    press="onMultiRePredict"
+                                /> -->
+                            </Toolbar>
+                        </smartTable:customToolbar>
+                        <Table
+                            id="idTableAccount"
+                            mode="MultiSelect"
+                            growing="true"
+                            growingScrollToLoad="true"
+                            sticky="ColumnHeaders,HeaderToolbar,InfoToolbar"
+                            selectionChange="onTableSelectionChange"
+                            updateFinished="onTableUpdateFinished"
+                        >
+                            <columns>
+                                <Column width="16rem">
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value='\{"columnKey": "AISummaryText","leadingProperty": "AISummaryText", "sortProperty": "AISummaryText", "filterProperty": "AISummaryText", "columnIndex": "2"}'
+                                        />
+                                    </customData>
+                                    <Label
+                                        text="Summary"
+                                        wrapping="false"
+                                    />
+                                </Column>
+                                <Column
+                                    hAlign="Center"
+                                    width="8rem"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value='\{"columnKey": "AISummaryVerdict","leadingProperty": "AISummaryVerdict", "sortProperty": "AISummaryVerdict", "filterProperty": "AISummaryVerdict", "columnIndex": "3"}'
+                                        />
+                                    </customData>
+                                    <Label
+                                        text="Recommendation"
+                                        wrapping="false"
+                                    />
+                                </Column>
+
+                                <!-- The three score columns below are HIDDEN BY DEFAULT.
+                                     visible="false" keeps them listed (unchecked) in the
+                                     SmartTable settings (p13n) dialog; when the user ticks
+                                     them there, they become visible. -->
+                                <Column visible="false">
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value='\{"columnKey": "AISopValueScore","leadingProperty": "AISopValueScore", "sortProperty": "AISopValueScore", "filterProperty": "AISopValueScore", "columnIndex": "5"}'
+                                        />
+                                    </customData>
+                                    <Label
+                                        text="SOP Value Score"
+                                        wrapping="false"
+                                    />
+                                </Column>
+                                <Column visible="false">
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value='\{"columnKey": "AIAverageDelayScore","leadingProperty": "AIAverageDelayScore", "sortProperty": "AIAverageDelayScore", "filterProperty": "AIAverageDelayScore", "columnIndex": "6"}'
+                                        />
+                                    </customData>
+                                    <Label
+                                        text="Average Delay Score"
+                                        wrapping="false"
+                                    />
+                                </Column>
+                                <Column visible="false">
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value='\{"columnKey": "AIUtilPercentageScore","leadingProperty": "AIUtilPercentageScore", "sortProperty": "AIUtilPercentageScore", "filterProperty": "AIUtilPercentageScore", "columnIndex": "7"}'
+                                        />
+                                    </customData>
+                                    <Label
+                                        text="Utilization % Score"
+                                        wrapping="false"
+                                    />
+                                </Column>
+
+                                <!-- ACTION BY: shown only on the "Approved" tab.
+                                     Visibility is switched by the controller
+                                     (_updateApprovalTypeColumn) on tab change / rebind. -->
+                                <Column
+                                    id="idActionByColumn"
+                                    width="10rem"
+                                    visible="false"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value='\{"columnKey": "ActionBy","leadingProperty": "ActionBy", "sortProperty": "ActionBy", "filterProperty": "ActionBy", "columnIndex": "8"}'
+                                        />
+                                    </customData>
+                                    <Label
+                                        text="Action By"
+                                        wrapping="false"
+                                    />
+                                </Column>
+
+                                <!-- APPROVAL TYPE: shown only on the "Approved" tab.
+                                     Visibility is switched by the controller
+                                     (_updateApprovalTypeColumn) on tab change / rebind. -->
+                                <Column
+                                    id="idApprovalTypeColumn"
+                                    hAlign="Center"
+                                    width="9rem"
+                                    visible="false"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value='\{"columnKey": "ApprovalType","leadingProperty": "ApprovalType", "sortProperty": "ApprovalType", "filterProperty": "ApprovalType", "columnIndex": "9"}'
+                                        />
+                                    </customData>
+                                    <Label
+                                        text="Approval Type"
+                                        wrapping="false"
+                                    />
+                                </Column>
+
+                                <!-- PLANT: Plant + PlantName shown together, like Customer -->
+                                <Column width="12rem">
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value='\{"columnKey": "Plant","leadingProperty": "Plant", "additionalProperty": "PlantName", "sortProperty": "Plant", "filterProperty": "Plant", "columnIndex": "10"}'
+                                        />
+                                    </customData>
+                                    <Label
+                                        text="Plant"
+                                        wrapping="false"
+                                    />
+                                </Column>
+
+                                <Column
+                                    hAlign="Center"
+                                    width="8rem"
+                                >
+                                    <customData>
+                                        <core:CustomData
+                                            key="p13nData"
+                                            value='\{"columnKey": "Action","leadingProperty": "Action", "sortProperty": "Action", "filterProperty": "Action", "columnIndex": "50"}'
+                                        />
+                                    </customData>
+                                    <Label
+                                        text="Actions"
+                                        wrapping="false"
+                                    />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <!-- highlight: OverallStatus = 'B' -> standard UI5 row highlight (Warning).
+                                     Change 'Warning' to Error / Information / Success if you prefer another colour. -->
+                                <ColumnListItem
+                                    vAlign="Middle"
+                                    highlight="{= ${OverallStatus} === 'B' ? 'Warning' : 'None' }"
+                                >
+                                    <cells>
+                                        <!-- SUMMARY CELL: Read more / Show Less (per row) -->
+                                        <VBox>
+                                            <!-- TOP ROW: truncated text (collapsed only) + ONE toggle link.
+                                                 The link is always at the right end of this row,
+                                                 so "Read more" and "Show Less" stay in the same position. -->
+                                            <HBox
+                                                width="100%"
+                                                alignItems="Center"
+                                                justifyContent="End"
+                                                wrap="NoWrap"
+                                            >
+                                                <Text
+                                                    text="{path: 'AISummaryText', formatter: '.formatSummaryShort'}"
+                                                    maxLines="1"
+                                                >
+                                                    <layoutData>
+                                                        <FlexItemData
+                                                            growFactor="1"
+                                                            shrinkFactor="1"
+                                                            minWidth="0"
+                                                        />
+                                                    </layoutData>
+                                                </Text>
+                                                <Link
+                                                    text="Read more"
+                                                    press="onToggleSummary"
+                                                    class="sapUiTinyMarginBegin"
+                                                    visible="{path: 'AISummaryText', formatter: '.formatSummaryHasMore'}"
+                                                >
+                                                    <layoutData>
+                                                        <FlexItemData
+                                                            growFactor="0"
+                                                            shrinkFactor="0"
+                                                        />
+                                                    </layoutData>
+                                                </Link>
+                                            </HBox>
+
+                                            <!-- EXPANDED: full summary (hidden by default) -->
+                                            <FormattedText
+                                                visible="false"
+                                                htmlText="{path: 'AISummaryText', formatter: '.formatSummaryHtml'}"
+                                            />
+                                        </VBox>
+                                        <ObjectStatus
+                                            text="{AISummaryVerdict}"
+                                            state="{path: 'AISummaryVerdict', formatter: '.formatter.riskState'}"
+                                            inverted="true"
+                                        />
+                                        <ProgressIndicator
+                                            class="sapUiSmallMarginBottom"
+                                            percentValue="{path: 'AISopValueScore', formatter: '.formatter.percentValue'}"
+                                            state="{path: 'AISopValueScore', formatter: '.formatter.stateValue'}"
+                                            showValue="false"
+                                        />
+                                        <ProgressIndicator
+                                            class="sapUiSmallMarginBottom"
+                                            percentValue="{path: 'AIAverageDelayScore', formatter: '.formatter.percentValue'}"
+                                            state="{path: 'AIAverageDelayScore', formatter: '.formatter.stateValue'}"
+                                            showValue="false"
+                                        />
+                                        <ProgressIndicator
+                                            class="sapUiSmallMarginBottom"
+                                            percentValue="{path: 'AIUtilPercentageScore', formatter: '.formatter.percentValue'}"
+                                            state="{path: 'AIUtilPercentageScore', formatter: '.formatter.stateValue'}"
+                                            showValue="false"
+                                        />
+                                        <!-- Action By (column visible on the Approved tab only) -->
+                                        <Text text="{ActionBy}" />
+                                        <!-- Approval Type (column visible on the Approved tab only) -->
+                                        <Text text="{ApprovalType}" />
+                                        <!-- Plant: "PlantName (Plant)" -->
+                                        <Text
+                                            text="{= ${PlantName} ? ${PlantName} + ' (' + ${Plant} + ')' : ${Plant} }"
+                                            tooltip="{= ${PlantName} ? ${PlantName} + ' (' + ${Plant} + ')' : ${Plant} }"
+                                        />
+                                        <HBox justifyContent="SpaceAround">
+                                            <Button
+                                                icon="sap-icon://show"
+                                                class="sapUiTinyMarginEnd"
+                                                type="Emphasized"
+                                                press="onView"
+                                            />
+                                            <Button
+                                                icon="sap-icon://refresh"
+                                                type="Emphasized"
+                                                press="onReInitiate"
+                                                visible="{= ${filterModel>/statusTab} === 'REJECTED'}"
+                                            />
+                                        </HBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </smartTable:SmartTable>
+                </VBox>
+
+                <!-- =============== GRID VIEW =============== -->
+                <VBox
+                    id="gridViewBox"
+                    visible="false"
+                    class="sapUiSmallMarginTop"
+                    width="100%"
+                    busy="{ordersModel>/busy}"
+                    busyIndicatorDelay="0"
+                >
+                    <ScrollContainer
+                        id="idGridScrollContainer"
+                        width="100%"
+                        vertical="true"
+                        horizontal="false"
+                    >
+                        <FlexBox
+                            id="idOrdersGridContainer"
+                            wrap="Wrap"
+                            justifyContent="Start"
+                            items="{ordersModel>/orders}"
+                        >
+                            <items>
+                                <f:Card
+                                    width="90%"
+                                    class="sapUiSmallMargin"
+                                >
+                                    <f:layoutData>
+                                        <FlexItemData
+                                            growFactor="1"
+                                            minWidth="26rem"
+                                            maxWidth="26rem"
+                                        />
+                                    </f:layoutData>
+
+                                    <f:content>
+                                        <VBox
+                                            width="100%"
+                                            class="sapUiSmallMargin"
+                                        >
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                alignItems="Center"
+                                                class="sapUiTinyMarginBottom"
+                                            >
+                                                <Title
+                                                    text="{ordersModel>OrderNumber}"
+                                                    class="sapUiFontHeader5"
+                                                />
+                                                <ObjectStatus
+                                                    text="{= ${ordersModel>AISopValueScore} !== undefined &amp;&amp; ${ordersModel>AISopValueScore} !== null &amp;&amp; ${ordersModel>AISopValueScore} !== '' ? ${ordersModel>AISopValueScore} + ' / 5' : ''}"
+                                                    state="{path: 'ordersModel>AISopValueScore', formatter: '.formatter.stateValue'}"
+                                                    inverted="true"
+                                                />
+                                            </HBox>
+                                            <Text
+                                                text="Customer: {ordersModel>Customer}"
+                                                class="sapUiTinyMarginBottom"
+                                            />
+
+                                            <!-- AI SUMMARY -->
+                                            <VBox class="sapUiTinyMarginBottom">
+                                                <HBox
+                                                    justifyContent="SpaceBetween"
+                                                    alignItems="Center"
+                                                >
+                                                    <Label
+                                                        text="AI SUMMARY"
+                                                        design="Bold"
+                                                    />
+                                                    <ObjectStatus
+                                                        text="{ordersModel>AISummaryVerdict}"
+                                                        state="{path: 'ordersModel>AISummaryVerdict', formatter: '.formatter.riskState'}"
+                                                        inverted="true"
+                                                    />
+                                                </HBox>
+                                                <ScrollContainer
+                                                    height="12rem"
+                                                    width="100%"
+                                                    vertical="true"
+                                                    horizontal="false"
+                                                    class="sapUiTinyMarginTop"
+                                                >
+                                                    <FormattedText
+                                                        htmlText="{path: 'ordersModel>AISummaryText', formatter: '.formatSummaryHtml'}"
+                                                    />
+                                                </ScrollContainer>
+                                            </VBox>
+
+                                            <!-- SUGGESTION -->
+                                            <!-- <VBox class="sapUiTinyMarginBottom">
+                                                <Label
+                                                    text="RECOMMENDATION"
+                                                    design="Bold"
+                                                />
+                                                <MessageStrip
+                                                    text="{ordersModel>AISummaryVerdict}"
+                                                    type="{path: 'ordersModel>AISummaryVerdict', formatter: '.formatter.riskState'}"
+                                                    showIcon="false"
+                                                    showCloseButton="false"
+                                                    class="sapUiTinyMarginTop"
+                                                />
+                                            </VBox> -->
+
+                                            <!-- Scores -->
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginBottom"
+                                            >
+                                                <VBox width="48%">
+                                                    <Label
+                                                        text="SOP Value Score"
+                                                    />
+                                                    <ProgressIndicator
+                                                        width="100%"
+                                                        percentValue="{path: 'ordersModel>AISopValueScore', formatter: '.formatter.percentValue'}"
+                                                        state="{path: 'ordersModel>AISopValueScore', formatter: '.formatter.stateValue'}"
+                                                        displayValue="{ordersModel>AISopValueScore}"
+                                                        showValue="true"
+                                                    />
+                                                </VBox>
+                                                <VBox width="48%">
+                                                    <Label
+                                                        text="AVG Delay Score"
+                                                    />
+                                                    <ProgressIndicator
+                                                        width="100%"
+                                                        percentValue="{path: 'ordersModel>AIAverageDelayScore', formatter: '.formatter.percentValue'}"
+                                                        state="{path: 'ordersModel>AIAverageDelayScore', formatter: '.formatter.stateValue'}"
+                                                        displayValue="{ordersModel>AIAverageDelayScore}"
+                                                        showValue="true"
+                                                    />
+                                                </VBox>
+                                            </HBox>
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                class="sapUiTinyMarginBottom"
+                                            >
+                                                <VBox width="48%">
+                                                    <Label
+                                                        text="Utilization % Score"
+                                                    />
+                                                    <ProgressIndicator
+                                                        width="100%"
+                                                        percentValue="{path: 'ordersModel>AIUtilPercentageScore', formatter: '.formatter.percentValue'}"
+                                                        state="{path: 'ordersModel>AIUtilPercentageScore', formatter: '.formatter.stateValue'}"
+                                                        displayValue="{ordersModel>AIUtilPercentageScore}"
+                                                        showValue="true"
+                                                    />
+                                                </VBox>
+                                                <VBox width="48%">
+                                                    <Label text="Order Value" />
+                                                    <Text
+                                                        text="{ordersModel>CurrentOrderValue}"
+                                                    />
+                                                </VBox>
+                                            </HBox>
+
+                                            <!-- Footer -->
+                                            <HBox
+                                                justifyContent="SpaceBetween"
+                                                alignItems="Center"
+                                                class="sapUiTinyMarginTop"
+                                            >
+                                                <VBox>
+                                                    <Text
+                                                        text="Credit Exposure: {ordersModel>CreditEsposure}"
+                                                    />
+                                                    <Text
+                                                        text="Utilization: {ordersModel>AIUtilizationPercentage}"
+                                                    />
+                                                    <Text
+                                                        text="Outstanding: {ordersModel>OutstandingAmount}"
+                                                    />
+                                                </VBox>
+                                                <HBox>
+                                                    <Button
+                                                        icon="sap-icon://show"
+                                                        type="Emphasized"
+                                                        class="sapUiTinyMarginEnd"
+                                                        press="onView"
+                                                    />
+                                                    <Button
+                                                        icon="sap-icon://refresh"
+                                                        type="Emphasized"
+                                                        press="onReInitiate"
+                                                        visible="{= ${filterModel>/statusTab} === 'REJECTED'}"
+                                                    />
+                                                </HBox>
+                                            </HBox>
+                                        </VBox>
+                                    </f:content>
+                                </f:Card>
+                            </items>
+                        </FlexBox>
+
+                        <MessageStrip
+                            visible="{= !${ordersModel>/busy} &amp;&amp; ${ordersModel>/noData} }"
+                            text="No records found."
+                            type="Information"
+                            showIcon="true"
+                            showCloseButton="false"
+                            class="sapUiMediumMargin"
+                        />
+
+                        <VBox
+                            visible="{uiState>/gridActive}"
+                            height="4rem"
+                        />
+                    </ScrollContainer>
+                </VBox>
+            </content>
+        </IconTabBar>
+    </VBox>
+</mvc:View>

@@ -1,0 +1,196 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication" />
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/sap/ZC_CE_ORDERSONHOLD_ALL_CDS/$metadata">
+        <edmx:Include Namespace="ZC_CE_ORDERSONHOLD_ALL_CDS" Alias="SAP" />
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local1">
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType">
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="OrderNumber" />
+                            <PropertyValue Property="Label" String="Order Number" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Customer" />
+                            <PropertyValue Property="Label" String="Customer" />
+                        </Record>
+                        <!-- Company Code -> shown as "CompanyCodeDescription (CompanyCode)" -->
+                        <!-- <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="CompanyCode" />
+                            <PropertyValue Property="Label" String="Company Code" />
+                        </Record> -->
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="Division" />
+                            <PropertyValue Property="Label" String="Division" />
+                        </Record>
+                        <!-- <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="AISummaryText"/>
+                            <PropertyValue Property="Label" String="Summary"/>
+                        </Record> -->
+                        <!-- <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="AISummaryVerdict"/>
+                            <PropertyValue Property="Label" String="Recommendation"/>
+                        </Record> -->
+                        <!-- Hold Reason -->
+                        <!-- <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="HoldReason" />
+                            <PropertyValue Property="Label" String="Hold Reason" />
+                        </Record> -->
+
+                        <!-- Cumulative Score -->
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="CurrentOrderValue" />
+                            <PropertyValue Property="Label" String="Current Order Value" />
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="AIUtilizationPercentage" />
+                            <PropertyValue Property="Label" String="Utilization %" />
+                        </Record>
+                        <!-- <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="BusinessArea" />
+                            <PropertyValue Property="Label" String="Business Area" />
+                        </Record> -->
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Value" Path="CreditEsposure" />
+                            <PropertyValue Property="Label" String="Credit Exposure" />
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+
+            <!-- COMPANY CODE: text = CompanyCodeDescription, arrangement = description first, code in brackets -->
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/CompanyCode">
+                <Annotation Term="Common.Label" String="Company Code" />
+                <Annotation Term="Common.Text" Path="CompanyCodeDescription">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextLast" />
+                </Annotation>
+            </Annotations>
+
+            <!-- DIVISION: text = DivisionDescription, arrangement = description first, code in brackets -->
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/Division">
+                <Annotation Term="Common.Label" String="Division" />
+                <Annotation Term="Common.Text" Path="DivisionDescription">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextFirst" />
+                </Annotation>
+            </Annotations>
+
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/Customer">
+                <Annotation Term="Common.Label" String="Customer" />
+                <Annotation Term="Common.Text" Path="CustomerName">
+                    <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextFirst" />
+                </Annotation>
+            </Annotations>
+
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/CreatedOn">
+                <Annotation Term="Common.Label" String="Created On" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/SalesOrganization">
+                <Annotation Term="Common.Label" String="Sales Organization" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/DistributionChannel">
+                <Annotation Term="Common.Label" String="Distribution Channel" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/RequestedDeliveryDate">
+                <Annotation Term="Common.Label" String="Requested Delivery Date" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/CredeitCheckStatus">
+                <Annotation Term="Common.Label" String="Credit Check Status" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/PaymentTrendInDays">
+                <Annotation Term="Common.Label" String="Payment Trend (Days)" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/OutstandingAmount">
+                <Annotation Term="Common.Label" String="Outstanding Amount" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/MaxOutstandingDays">
+                <Annotation Term="Common.Label" String="Max Outstanding Days" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/TotalBouncedAmount">
+                <Annotation Term="Common.Label" String="Total Bounced Amount" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/Currency">
+                <Annotation Term="Common.Label" String="Currency" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/SalesAverage">
+                <Annotation Term="Common.Label" String="Sales Average" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/CreatedTimeStamp">
+                <Annotation Term="Common.Label" String="Created Timestamp" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/MonthlyPurchase">
+                <Annotation Term="Common.Label" String="Monthly Purchase" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/QuarterlyPurchase">
+                <Annotation Term="Common.Label" String="Quarterly Purchase" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/YearlyPurchase">
+                <Annotation Term="Common.Label" String="Yearly Purchase" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/CreditLimit">
+                <Annotation Term="Common.Label" String="Credit Limit" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/ChecqueCount">
+                <Annotation Term="Common.Label" String="Cheque Count" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/Grade">
+                <Annotation Term="Common.Label" String="Grade" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/SOPValue">
+                <Annotation Term="Common.Label" String="SOP Value" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AdjustedSOPValue">
+                <Annotation Term="Common.Label" String="Adjusted SOP Value" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/SOPPercentage">
+                <Annotation Term="Common.Label" String="SOP Percentage" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AISopValueScore">
+                <Annotation Term="Common.Label" String="AI SOP Value Score" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AIBounceValueRatio">
+                <Annotation Term="Common.Label" String="AI Bounce Value Ratio" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AIBounceValueScore">
+                <Annotation Term="Common.Label" String="AI Bounce Value Score" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AIUtilizationPercentage">
+                <Annotation Term="Common.Label" String="AI Utilization Percentage" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AIUtilPercentageScore">
+                <Annotation Term="Common.Label" String="AI Utilization % Score" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AIAverageDelayScore">
+                <Annotation Term="Common.Label" String="AI Average Delay Score" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AIPurchaseVelocityRatio">
+                <Annotation Term="Common.Label" String="AI Purchase Velocity Ratio" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AIPurchaseVelocityScore">
+                <Annotation Term="Common.Label" String="AI Purchase Velocity Score" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AIAccountTrajecRatio">
+                <Annotation Term="Common.Label" String="AI Account Trajectory Ratio" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AIAccountTrajecScore">
+                <Annotation Term="Common.Label" String="AI Account Trajectory Score" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/AISummaryText">
+                <Annotation Term="Common.Label" String="AI Summary" />
+            </Annotations>
+            <Annotations Target="SAP.ZC_CE_ORDERSONHOLD_ALLType/status">
+                <Annotation Term="Common.Label" String="Status" />
+            </Annotations>
+
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
